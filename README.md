@@ -1,7 +1,26 @@
-**Weather App Using HTML, CSS, and JavaScript**
-On this project, I've developed a weather application designed to provide current weather information for any city worldwide. Leveraging HTML, CSS, and JavaScript, the app fetches real-time meteorological data from the OpenWeatherMap API and displays key weather metrics such as temperature, humidity, and wind speed.
+# Weather App
 
-Usage:
-Enter the desired city name in the search field.
-Click the search button to retrieve weather data.
-The application will display the current weather information, including temperature, humidity, and wind speed.
+Weather app built with HTML, CSS and vanilla JavaScript. It fetches real-time data from the [OpenWeatherMap API](https://openweathermap.org/api).
+
+**Live demo:** https://veronikaweatherapp.netlify.app/
+
+## Features
+
+- Current weather for any city: temperature, humidity and wind speed
+- Weather by your location (geolocation)
+- 5-day forecast with a temperature chart ([Chart.js](https://www.chartjs.org/))
+- Switch between °C and °F
+- Search history and last city remembered in `localStorage`
+- Background colour changes with the weather
+
+## Run locally
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Note on the API key
+
+The OpenWeatherMap key lives in `script.js`. In a purely client-side app the key is always visible in the browser, so use only a free-tier key here. For a production app the request would go through a small backend or serverless function that keeps the key secret.
