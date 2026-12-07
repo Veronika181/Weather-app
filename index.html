@@ -1,116 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="cs">
 <head>
-    <!-- Viewport meta tag for responsive design -->
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Title of the page -->
     <title>Weather App</title>
-    <!-- Link to external CSS file for styling -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Main container for the weather card -->
-<div class="card">
-    <!-- Search field for entering the city -->
+<main class="card">
+    <!-- Vyhledávání města -->
     <div class="search">
-        <input type="text" placeholder="enter city name" spellcheck="false">
-        <button><img src="images/search.png"></button>
+        <input type="text" placeholder="Zadej město" spellcheck="false" aria-label="Město">
+        <button class="search-btn" aria-label="Hledat"><img src="images/search.png" alt=""></button>
     </div>
-    <!-- Error message for invalid city -->
-    <div class="error">
-        <p>Invalid city name</p>
+
+    <!-- Poloha a jednotky -->
+    <div class="toolbar">
+        <button class="geo-btn" type="button">📍 Moje poloha</button>
+        <button class="unit-toggle" type="button" aria-label="Přepnout jednotky">°C</button>
     </div>
-    <!-- Container for displaying weather -->
+
+    <!-- Historie hledání -->
+    <div class="history" aria-label="Historie hledání"></div>
+
+    <div id="loader" class="loader" role="status" aria-label="Načítám"></div>
+
+    <div class="error" role="alert">
+        <p>Město nenalezeno</p>
+    </div>
+
+    <!-- Aktuální počasí -->
     <div class="weather">
-        <!-- Weather icon -->
-        <img src="images/rain.png" class="weather-icon">
-        <!-- Temperature -->
+        <img src="images/rain.png" class="weather-icon" alt="">
         <h1 class="temp">22°C</h1>
-        <!-- City name -->
-        <h2 class="city">New York</h2>
-        <!-- Weather details (humidity, wind speed) -->
+        <h2 class="city">Praha</h2>
         <div class="details">
             <div class="col">
-                <!-- Humidity icon -->
-                <img src="images/humidity.png">
-                <!-- Text description of humidity -->
+                <img src="images/humidity.png" alt="">
                 <div>
                     <p class="humidity">50%</p>
-                    <p>Humidity</p>
+                    <p>Vlhkost</p>
                 </div>
             </div>
             <div class="col">
-                <!-- Wind speed icon -->
-                <img src="images/wind.png">
-                <!-- Text description of wind speed -->
+                <img src="images/wind.png" alt="">
                 <div>
-                    <p class="wind">15 km/h</p>
-                    <p>Wind speed</p>
+                    <p class="wind">5 m/s</p>
+                    <p>Vítr</p>
                 </div>
             </div>
         </div>
-    </div>            
-</div>    
 
-<script>
-// API key for OpenWeatherMap API
-const apiKey = "39d5056705e03141a4d5b8fc6f2c539c";
-// URL for calling OpenWeatherMap API
-const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+        <!-- Předpověď na další dny -->
+        <div class="forecast"></div>
+        <canvas id="tempChart" aria-label="Graf teplot na další dny" role="img"></canvas>
+    </div>
+</main>
 
-// Selectors for HTML elements
-const searchBox = document.querySelector(".search input");
-const searchBtn = document.querySelector(".search button");
-const weatherIcon = document.querySelector(".weather-icon");
-
-// Asynchronous function for getting and displaying weather based on city
-async function checkWeather(city){
-    // Asynchronous API call using fetch
-    const response = await fetch(`${apiUrl}${city}&appid=${apiKey}`);
-   
-    // If city is invalid (404 error), display error message
-    if(response.status == 404){
-        document.querySelector(".error").style.display = "block";
-        document.querySelector(".weather").style.display = "none";
-    }else{
-        // Process API response and update weather display
-        var data = await response.json();
-
-        document.querySelector(".city").innerHTML = data.name;
-        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
-        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
-        document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
-
-        // Display weather icon based on main weather condition
-        if(data.weather[0].main == "Clouds"){
-            weatherIcon.src = "images/clouds.png";
-        }
-        else if(data.weather[0].main == "Clear"){
-            weatherIcon.src = "images/clear.png";
-        }
-        else if(data.weather[0].main == "Rain"){
-            weatherIcon.src = "images/rain.png";
-        }  
-        else if(data.weather[0].main == "Drizzle"){
-            weatherIcon.src = "images/drizzle.png";
-        }
-        else if(data.weather[0].main == "Mist"){
-            weatherIcon.src = "images/mist.png";
-        }
-
-        // Display weather container and hide error message
-        document.querySelector(".weather").style.display = "block";
-        document.querySelector(".error").style.display = "none";  
-    }
-}
-
-// Add event listener to button for weather search
-searchBtn.addEventListener("click", ()=>{
-    checkWeather(searchBox.value);
-});
-
-</script>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="script.js"></script>
 </body>
 </html>

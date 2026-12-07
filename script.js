@@ -1,3 +1,4 @@
+// Klíč k OpenWeatherMap API. V čistě klientské aplikaci je vždy vidět v prohlížeči, proto jde jen o bezplatný klíč.
 const apiKey = "39d5056705e03141a4d5b8fc6f2c539c";
 let unit = "metric";
 
@@ -85,7 +86,7 @@ let tempChart = null;
 
 function renderTemperatureChart(forecastList) {
     const canvas = document.getElementById("tempChart");
-    if (!canvas) return;
+    if (!canvas || typeof Chart === "undefined") return;
 
     const ctx = canvas.getContext("2d");
 
