@@ -74,7 +74,7 @@ function updateForecastUI(list) {
 
         div.innerHTML = `
             <p>${new Date(day.dt_txt).toLocaleDateString("cs-CZ", { weekday: "short" })}</p>
-            <img src="https://openweathermap.org/img/wn/${day.weather[0].icon}.png">
+            <img src="https://openweathermap.org/img/wn/${day.weather[0].icon}@2x.png" alt="${day.weather[0].description}">
             <p>${Math.round(day.main.temp)}°</p>
         `;
 
@@ -107,19 +107,28 @@ function renderTemperatureChart(forecastList) {
             datasets: [{
                 label: "Teplota",
                 data: temps,
-                borderColor: "#4facfe",
-                backgroundColor: "rgba(79, 172, 254, 0.3)",
+                borderColor: "#ffffff",
+                backgroundColor: "rgba(255, 255, 255, 0.18)",
+                fill: true,
                 borderWidth: 3,
                 tension: 0.4,
-                pointRadius: 5,
-                pointBackgroundColor: "#00f2fe"
+                pointRadius: 4,
+                pointBackgroundColor: "#ffffff"
             }]
         },
         options: {
             responsive: true,
+            plugins: { legend: { display: false } },
             scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: "rgba(255, 255, 255, 0.85)" }
+                },
                 y: {
+                    grid: { color: "rgba(255, 255, 255, 0.15)" },
                     ticks: {
+                        color: "rgba(255, 255, 255, 0.85)",
+                        precision: 0,
                         callback: value => value + (unit === "metric" ? "°C" : "°F")
                     }
                 }
